@@ -1,0 +1,13 @@
+services:
+  coreguard:
+    build: .
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - COREGUARD_DB=/app/data/coreguard.db
+    volumes:
+      - coreguard-data:/app/data
+
+volumes:
+  coreguard-data:

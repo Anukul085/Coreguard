@@ -1,0 +1,287 @@
+import type { NetworkLink, NetworkNode } from './types.ts';
+
+export function createInitialNodes(): NetworkNode[] {
+  return [
+    {
+      id: 'gnb-metro-01',
+      name: 'gNB-Metro-01',
+      role: 'RAN',
+      region: 'IN-WEST-1',
+      generation: '5G',
+      status: 'healthy',
+      x: 90,
+      y: 120,
+      metrics: {
+        activeSessions: 14200,
+        attachSuccessRate: 99.7,
+        packetLossPct: 0.04,
+        cpuPct: 38,
+        ipPoolUsedPct: 0,
+        latencyMs: 6,
+      },
+    },
+    {
+      id: 'enb-metro-01',
+      name: 'eNB-Metro-01',
+      role: 'RAN',
+      region: 'IN-WEST-1',
+      generation: '4G',
+      status: 'healthy',
+      x: 90,
+      y: 320,
+      metrics: {
+        activeSessions: 11800,
+        attachSuccessRate: 99.5,
+        packetLossPct: 0.06,
+        cpuPct: 41,
+        ipPoolUsedPct: 0,
+        latencyMs: 9,
+      },
+    },
+    {
+      id: 'amf-01',
+      name: 'AMF-Core-01',
+      role: 'AMF',
+      region: 'IN-WEST-1',
+      generation: '5G',
+      status: 'healthy',
+      x: 290,
+      y: 90,
+      metrics: {
+        activeSessions: 14200,
+        attachSuccessRate: 99.6,
+        packetLossPct: 0.02,
+        cpuPct: 34,
+        ipPoolUsedPct: 0,
+        latencyMs: 8,
+      },
+    },
+    {
+      id: 'smf-01',
+      name: 'SMF-Core-01',
+      role: 'SMF',
+      region: 'IN-WEST-1',
+      generation: '5G',
+      status: 'healthy',
+      x: 490,
+      y: 90,
+      metrics: {
+        activeSessions: 14200,
+        attachSuccessRate: 99.5,
+        packetLossPct: 0.03,
+        cpuPct: 42,
+        ipPoolUsedPct: 54,
+        latencyMs: 11,
+      },
+    },
+    {
+      id: 'upf-01',
+      name: 'UPF-Edge-01 (Primary)',
+      role: 'UPF',
+      region: 'IN-WEST-1',
+      generation: '5G',
+      status: 'healthy',
+      x: 690,
+      y: 70,
+      standbyNodeId: 'upf-02',
+      metrics: {
+        activeSessions: 14200,
+        attachSuccessRate: 99.8,
+        packetLossPct: 0.05,
+        cpuPct: 47,
+        ipPoolUsedPct: 61,
+        latencyMs: 7,
+      },
+    },
+    {
+      id: 'upf-02',
+      name: 'UPF-Edge-02 (Standby)',
+      role: 'UPF',
+      region: 'IN-WEST-1',
+      generation: '5G',
+      status: 'healthy',
+      x: 690,
+      y: 185,
+      metrics: {
+        activeSessions: 1200,
+        attachSuccessRate: 99.9,
+        packetLossPct: 0.01,
+        cpuPct: 16,
+        ipPoolUsedPct: 14,
+        latencyMs: 5,
+      },
+    },
+    {
+      id: 'mme-01',
+      name: 'MME-Core-01',
+      role: 'MME',
+      region: 'IN-WEST-1',
+      generation: '4G',
+      status: 'healthy',
+      x: 290,
+      y: 320,
+      metrics: {
+        activeSessions: 11800,
+        attachSuccessRate: 99.4,
+        packetLossPct: 0.03,
+        cpuPct: 39,
+        ipPoolUsedPct: 0,
+        latencyMs: 10,
+      },
+    },
+    {
+      id: 'sgw-01',
+      name: 'SGW-Core-01',
+      role: 'SGW',
+      region: 'IN-WEST-1',
+      generation: '4G',
+      status: 'healthy',
+      x: 490,
+      y: 320,
+      metrics: {
+        activeSessions: 11800,
+        attachSuccessRate: 99.5,
+        packetLossPct: 0.04,
+        cpuPct: 44,
+        ipPoolUsedPct: 0,
+        latencyMs: 11,
+      },
+    },
+    {
+      id: 'pgw-01',
+      name: 'PGW-Core-01',
+      role: 'PGW',
+      region: 'IN-WEST-1',
+      generation: '4G',
+      status: 'healthy',
+      x: 690,
+      y: 320,
+      metrics: {
+        activeSessions: 11800,
+        attachSuccessRate: 99.5,
+        packetLossPct: 0.03,
+        cpuPct: 49,
+        ipPoolUsedPct: 68,
+        latencyMs: 12,
+      },
+    },
+    {
+      id: 'pcf-01',
+      name: 'PCF-Policy-01',
+      role: 'PCF',
+      region: 'IN-WEST-1',
+      generation: 'SHARED',
+      status: 'healthy',
+      x: 490,
+      y: 205,
+      metrics: {
+        activeSessions: 26000,
+        attachSuccessRate: 99.7,
+        packetLossPct: 0.01,
+        cpuPct: 31,
+        ipPoolUsedPct: 0,
+        latencyMs: 6,
+      },
+    },
+    {
+      id: 'dra-01',
+      name: 'DRA-Signaling-01',
+      role: 'DRA',
+      region: 'IN-WEST-1',
+      generation: 'SHARED',
+      status: 'healthy',
+      x: 850,
+      y: 225,
+      metrics: {
+        activeSessions: 26000,
+        attachSuccessRate: 99.8,
+        packetLossPct: 0.02,
+        cpuPct: 36,
+        ipPoolUsedPct: 0,
+        latencyMs: 7,
+      },
+    },
+  ];
+}
+
+export function createInitialLinks(): NetworkLink[] {
+  return [
+    { id: 'lnk-n2', source: 'gnb-metro-01', target: 'amf-01', iface: 'N2/NGAP', status: 'up' },
+    { id: 'lnk-n3-1', source: 'gnb-metro-01', target: 'upf-01', iface: 'N3/GTP-U', status: 'up' },
+    { id: 'lnk-n3-2', source: 'gnb-metro-01', target: 'upf-02', iface: 'N3/GTP-U', status: 'up' },
+    { id: 'lnk-n11', source: 'amf-01', target: 'smf-01', iface: 'N11/SBI', status: 'up' },
+    { id: 'lnk-n4-1', source: 'smf-01', target: 'upf-01', iface: 'N4/PFCP', status: 'up' },
+    { id: 'lnk-n4-2', source: 'smf-01', target: 'upf-02', iface: 'N4/PFCP', status: 'up' },
+    { id: 'lnk-n7', source: 'smf-01', target: 'pcf-01', iface: 'N7/SBI', status: 'up' },
+    { id: 'lnk-s1', source: 'enb-metro-01', target: 'mme-01', iface: 'S1-MME/SCTP', status: 'up' },
+    { id: 'lnk-s11', source: 'mme-01', target: 'sgw-01', iface: 'S11/GTP-C', status: 'up' },
+    { id: 'lnk-s5', source: 'sgw-01', target: 'pgw-01', iface: 'S5-S8/GTP-C', status: 'up' },
+    { id: 'lnk-gx-pgw', source: 'pgw-01', target: 'dra-01', iface: 'Gx/Diameter', status: 'up' },
+    { id: 'lnk-gx-pcf', source: 'pcf-01', target: 'dra-01', iface: 'Gx/Diameter', status: 'up' },
+  ];
+}
+
+/**
+ * Defines causal blast-radius relationships:
+ * When a root alarm occurs on an upstream/core node, downstream alarms on
+ * dependent nodes within the correlation window are grouped into the root incident.
+ */
+export const CAUSAL_CORRELATION_RULES: Array<{
+  id: string;
+  rootNodeRoles: string[];
+  rootAlarmCodes: string[];
+  symptomAlarmCodes: string[];
+  impactedNeighbors: string[];
+  titleTemplate: string;
+}> = [
+  {
+    id: 'rule-upf-n4-storm',
+    rootNodeRoles: ['UPF'],
+    rootAlarmCodes: ['UPF_N4_PFCP_HEARTBEAT_TIMEOUT', 'UPF_N3_GTPU_PATH_DOWN'],
+    symptomAlarmCodes: [
+      'SMF_PFCP_ASSOCIATION_LOST',
+      'SMF_PDU_SESSION_DROP',
+      'AMF_PDU_SETUP_FAIL',
+      'RAN_N3_GTPU_ERROR_INDICATION',
+    ],
+    impactedNeighbors: ['smf-01', 'amf-01', 'gnb-metro-01'],
+    titleTemplate: 'UPF N4/PFCP Link Failure Causing Downstream PDU Session Drops',
+  },
+  {
+    id: 'rule-ip-pool-exhaustion',
+    rootNodeRoles: ['PGW', 'SMF'],
+    rootAlarmCodes: ['PGW_IP_POOL_EXHAUSTED', 'SMF_UE_IP_POOL_CRITICAL'],
+    symptomAlarmCodes: [
+      'SGW_CREATE_SESSION_REJECT_NO_ADDR',
+      'MME_PDN_CONNECTIVITY_FAIL',
+      'SMF_PDU_ADDR_ALLOC_FAIL',
+      'AMF_SESSION_REJECT_CAUSE_27',
+    ],
+    impactedNeighbors: ['sgw-01', 'mme-01', 'enb-metro-01'],
+    titleTemplate: 'UE IPv4 Pool Exhaustion Blocking New PDN/PDU Attach Requests',
+  },
+  {
+    id: 'rule-sctp-flap',
+    rootNodeRoles: ['MME', 'AMF'],
+    rootAlarmCodes: ['MME_S1_SCTP_ASSOCIATION_FLAP', 'AMF_N2_NGAP_SCTP_FLAP'],
+    symptomAlarmCodes: [
+      'RAN_S1_SETUP_RETRY',
+      'RAN_PAGING_TIMEOUT',
+      'SGW_S11_IDLE_SESSION_STALE',
+    ],
+    impactedNeighbors: ['enb-metro-01', 'sgw-01'],
+    titleTemplate: 'Recurring S1-MME/N2 SCTP Association Flap Degrading Signaling',
+  },
+  {
+    id: 'rule-dra-congestion',
+    rootNodeRoles: ['DRA'],
+    rootAlarmCodes: ['DRA_DIAMETER_PEER_CONGESTION', 'DRA_GX_QUEUE_OVERFLOW'],
+    symptomAlarmCodes: [
+      'PGW_GX_CCR_TIMEOUT',
+      'PCF_POLICY_AUTH_TIMEOUT',
+      'SGW_DEDICATED_BEARER_FAIL',
+    ],
+    impactedNeighbors: ['pgw-01', 'pcf-01', 'sgw-01'],
+    titleTemplate: 'DRA Diameter Gx Congestion Causing Policy & Bearer Timeouts',
+  },
+];
